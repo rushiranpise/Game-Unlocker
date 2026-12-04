@@ -23,18 +23,8 @@ jobs:
         uses: android-actions/setup-android@v4
       - name: Install Android SDK
         run: |
-          sdkmanager --list --channel=3 > sdk-packages.txt
-          grep -E 'platforms;android-(37|CinnamonBun)|build-tools;37' sdk-packages.txt || true
-          if grep -Eq '^[[:space:]]*platforms;android-37[[:space:]]*\|' sdk-packages.txt; then
-            sdkmanager --install --channel=3 "platforms;android-37"
-          elif grep -Eq '^[[:space:]]*platforms;android-CinnamonBun[[:space:]]*\|' sdk-packages.txt; then
-            sdkmanager --install --channel=3 "platforms;android-CinnamonBun"
-            echo "ORG_GRADLE_PROJECT_android17Preview=CinnamonBun" >> "$GITHUB_ENV"
-          else
-            echo "::error::Official Android 17 platform not listed in SDK channels 0-3"
-            exit 1
-          fi
-          sdkmanager --install --channel=3 "build-tools;36.0.0"
+          sdkmanager --install "platforms;android-37.0" "build-tools;36.0.0"
+          test -f "$ANDROID_HOME/platforms/android-37.0/android.jar"
       - name: Compile and lint
         run: gradle --no-daemon :app:assembleDebug :app:lintDebug
       - name: Verify APK signature
