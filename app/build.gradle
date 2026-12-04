@@ -4,11 +4,20 @@ plugins {
 
 android {
     namespace 'io.github.rushiranpise.gameunlocker'
-    compileSdk 37
+    def preview = providers.gradleProperty('android17Preview').orNull
+    if (preview) {
+        compileSdkPreview = preview
+    } else {
+        compileSdk = 37
+    }
     defaultConfig {
         applicationId "io.github.rushiranpise.gameunlocker"
         minSdk 28
-        targetSdk 37
+        if (preview) {
+            targetSdkPreview = preview
+        } else {
+            targetSdk = 37
+        }
         versionCode 15
         versionName "15.0.0"
     }
