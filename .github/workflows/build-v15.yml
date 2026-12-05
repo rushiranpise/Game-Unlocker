@@ -30,9 +30,9 @@ jobs:
       - name: Verify APK signature
         run: |
           "$ANDROID_HOME/build-tools/36.0.0/apksigner" verify --verbose app/build/outputs/apk/debug/app-debug.apk
-          cp app/build/outputs/apk/debug/app-debug.apk Game-Unlocker-V15-Android17.apk
+          cp app/build/outputs/apk/debug/app-debug.apk Game-Unlocker-V15.1-Android17.apk
       - uses: actions/upload-artifact@v4
         with:
-          name: Game-Unlocker-V15-Android17
-          path: Game-Unlocker-V15-Android17.apk
+          name: Game-Unlocker-V15.1-Android17
+          path: Game-Unlocker-V15.1-Android17.apk
           if-no-files-found: error
